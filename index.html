@@ -51,10 +51,18 @@ header.top nav a:last-child{color:var(--acc)}
 .intro h1 em{color:var(--acc)}
 .intro p{margin:0}
 .lede{font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.45;max-width:35em;text-wrap:pretty}
-.brands{display:grid;gap:.35rem;max-width:62rem}
-.brands span:last-child{font-family:var(--serif);font-size:clamp(1.3rem,2.3vw,1.9rem);line-height:1.2;letter-spacing:-.005em;color:var(--faint)}
+.brands{display:grid;gap:.35rem}
+.brands span:last-child{font-family:var(--serif);font-size:clamp(1.3rem,2.1vw,1.75rem);line-height:1.2;letter-spacing:-.005em;color:var(--dim)}
 .brands a{color:var(--ink);text-decoration:none;white-space:nowrap}
 .brands a:hover{color:var(--acc)}
+.brands i{font-style:normal}
+@media(min-width:1100px){
+  .intro{grid-template-columns:minmax(0,1fr) auto;column-gap:4rem}
+  .intro>*{grid-column:1}
+  .intro .brands{grid-column:2;grid-row:1/span 3;align-self:end;gap:.6rem}
+  .brands a{display:block}
+  .brands i{display:none}
+}
 .cta{display:flex;align-items:center;gap:.9rem 1.4rem;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:.6em;font-family:var(--mono);font-size:.82rem;letter-spacing:.02em;background:var(--acc);color:var(--acc-ink);text-decoration:none;padding:.75em 1.15em;border-radius:99px;font-weight:500}
 .btn:hover{background:var(--ink)}
@@ -166,13 +174,16 @@ header.top nav a:last-child{color:var(--acc)}
 /* about */
 .about{padding-top:clamp(4rem,10vw,8rem);padding-bottom:clamp(3rem,7vw,6rem);display:grid;gap:2rem}
 .about h2,.contact h2{margin:0 0 1rem;font-weight:400}
-.about .tx{display:grid;gap:1.4rem}
+.about .tx{display:grid;gap:1.1rem;align-content:start}
 .about .tx p{margin:0;max-width:34em;text-wrap:pretty}
-.about .tx p:first-child{font-family:var(--serif);font-size:clamp(1.7rem,3.3vw,2.9rem);line-height:1.1;letter-spacing:-.01em;max-width:21em}
+.about .tx p:first-child{font-family:var(--serif);font-size:clamp(1.7rem,3.3vw,2.9rem);line-height:1.1;letter-spacing:-.01em;max-width:21em;margin-bottom:.5rem}
+.about .tx cite{font-style:italic}
 .facts{margin:0;display:grid;gap:.9rem}
 .facts dt{margin-bottom:.15rem}
 .facts dd{margin:0;font-size:.95rem}
-@media(min-width:900px){.about{grid-template-columns:4.5rem 16rem minmax(0,1fr);gap:.6rem}.about .ph{grid-column:2;padding-right:1.5rem}.about .tx{grid-column:3}}
+.about h2{margin:0}
+.about .tx{order:1}.facts{order:2}
+@media(min-width:900px){.about{grid-template-columns:4.5rem 16rem minmax(0,1fr);grid-template-rows:auto 1fr;gap:1rem .6rem}.about h2,.facts{grid-column:2;padding-right:1.5rem}.about .tx{grid-column:3;grid-row:1/span 2}}
 .contact{border-top:1px solid var(--line);padding-top:2rem;padding-bottom:3rem}
 .contact .em{font-family:var(--serif);font-size:clamp(1.7rem,6.6vw,6.4rem);line-height:1;letter-spacing:-.022em;color:var(--acc);text-decoration:none;display:inline-block;white-space:nowrap}
 .contact .em:hover{color:var(--ink)}
@@ -197,7 +208,7 @@ header.top nav a:last-child{color:var(--acc)}
   <h1>Brand strategist and copywriter. The work, <em>indexed by client.</em></h1>
   <p class="lede">I’m Caleb Pereira, Content Strategist at Howl, a brand strategy and communications agency in Mumbai. I plan campaigns across each client’s annual operating plan, write them, and train the junior writers.</p>
   <p class="brands"><span class="mono">Clients include</span>
-    <span><a href="#bse">BSE</a> · <a href="#cbre">CBRE India</a> · <a href="#greaves">Greaves Electric Mobility</a> · <a href="#iifl">IIFL Gold Loans</a> · <a href="#switch">SWITCH Mobility</a> · <a href="#fancode">FanCode</a> · <a href="#chevron">Chevron</a> · <a href="#cultfit">cult.fit</a></span></p>
+    <span><a href="#bse">BSE</a><i>, </i><a href="#cbre">CBRE India</a><i>, </i><a href="#greaves">Greaves Electric Mobility</a><i>, </i><a href="#iifl">IIFL Gold Loans</a><i>, </i><a href="#switch">SWITCH Mobility</a><i>, </i><a href="#fancode">FanCode</a><i>, </i><a href="#chevron">Chevron</a><i>, </i><a href="#cultfit">cult.fit</a></span></p>
   <p class="cta">
     <a class="btn" href="mailto:calebpereira9123@gmail.com">calebpereira9123@gmail.com</a>
     <!-- Résumé link goes here once the PDF is in the repo: <a class="lk" href="Caleb-Pereira-Resume.pdf">Résumé (PDF) ↓</a> -->
@@ -213,21 +224,20 @@ header.top nav a:last-child{color:var(--acc)}
 </section>
 
 <section class="about wrap" id="about">
-  <div class="ph">
-    <h2 class="mono">About</h2>
-    <!-- Portrait goes above this list once there is one: <img src="img/portrait.webp" alt="Caleb Pereira"> -->
-    <dl class="facts">
-      <div><dt class="mono">Now</dt><dd>Content Strategist at Howl, Mumbai. Copywriting Manager there from 2024 to 2026.</dd></div>
-      <div><dt class="mono">Before</dt><dd>Senior Content Executive, RiseIT &amp; Digital Marketing, 2020 to 2024.</dd></div>
-      <div><dt class="mono">Based</dt><dd>Mumbai. Clients in India, the US and the UAE.</dd></div>
-      <div><dt class="mono">Studied</dt><dd>MA in English Literature. Three years of architecture school.</dd></div>
-    </dl>
-  </div>
+  <h2 class="mono">About</h2>
   <div class="tx">
-    <p>I plan campaigns and content across each client’s annual operating plan at Howl, in six sectors from finance to electric mobility, and I train the agency’s junior copywriters.</p>
-    <p>Before Howl I spent four years at a digital marketing agency, managing an 18-client portfolio and leading a writing team that shipped more than 2,500 social posts, 1,000 blogs and 500 emailers.</p>
-    <p>I have also written a full-length stage play. Off the clock I write about novels and tennis.</p>
+    <p>I look for the one story a brand’s business runs on, past the jargon. Then I plan the campaigns and write them.</p>
+    <p>At Howl I own campaign planning and content strategy across each client’s annual operating plan, for brands in finance, real estate, electric mobility, luxury and sport, and I train the agency’s junior copywriters.</p>
+    <p>Before that I spent four years at a digital marketing agency, managing an 18-client portfolio and leading a writing team that shipped more than 2,500 social posts, 1,000 blogs and 500 emailers.</p>
+    <p>Outside the job: a full-length stage play, nine street interviews in the anthology <cite>A People Called Mumbai</cite>, and writing about novels and tennis.</p>
   </div>
+  <!-- Portrait goes above this list once there is one: <img src="img/portrait.webp" alt="Caleb Pereira"> -->
+  <dl class="facts">
+    <div><dt class="mono">Now</dt><dd>Content Strategist at Howl, a brand strategy and communications agency. Copywriting Manager there from 2024 to 2026.</dd></div>
+    <div><dt class="mono">Before</dt><dd>Senior Content Executive, RiseIT &amp; Digital Marketing, 2020 to 2024.</dd></div>
+    <div><dt class="mono">Based</dt><dd>Mumbai. Clients in India, the US and the UAE.</dd></div>
+    <div><dt class="mono">Studied</dt><dd>MA in English Literature. Three years of architecture school.</dd></div>
+  </dl>
 </section>
 
 <section class="contact wrap" id="contact">
@@ -268,8 +278,8 @@ var W=[
  p('Bishan-Ang Mo Kio Park','Speaking for Spaces','dHVsMX28'),p('Krushi Bhawan','Speaking for Spaces','dDUEBeY4'),p('Bandra-Kurla Complex','The Metro Memo','d-c3MdFS')]},
 {id:'contraband',c:'Contraband',s:'Luxury',f:'Film',y:'',via:'Howl',role:'Social for Birla Cosmetics’ Contraband: abstract, art-led concepts built from each perfume’s notes, for a luxury audience. Shown here: two films, Bloodhound and Le Mariage.',st:RAN,v:[{vid:'bloodhound',r:4/5,cap:'Bloodhound'},{vid:'le-mariage',r:4/5,cap:'Le Mariage'}]},
 {id:'stealth',c:'Stealth-Masters',s:'Concealment furniture, US',f:'Website & ads',y:'',via:'Howl',role:'Full-funnel work for an American concealment-furniture brand selling into a polarized market: the entire website, ads for every stage of the funnel, and the seasonal campaigns.',st:RAN,link:'https://stealth-masters.com/',ll:'Visit the site',v:[
- s('stealth-home','Website, homepage'),s('stealth-about','Website, about page'),
- a('stealth-christmas',961,1200,'Seasonal ad, Christmas'),a('stealth-superbowl',1200,675,'Seasonal ad, Super Bowl'),a('stealth-valentines',1200,675,'Seasonal ad, Valentine’s Day'),a('stealth-womens-day',1200,675,'Seasonal ad, Women’s Day'),a('stealth-christmas-2',1200,627,'Seasonal ad, Christmas')]},
+ a('stealth-superbowl',1200,675,'Seasonal ad, Super Bowl'),a('stealth-christmas',961,1200,'Seasonal ad, Christmas'),a('stealth-valentines',1200,675,'Seasonal ad, Valentine’s Day'),a('stealth-womens-day',1200,675,'Seasonal ad, Women’s Day'),a('stealth-christmas-2',1200,627,'Seasonal ad, Christmas'),
+ s('stealth-about','Website, about page'),s('stealth-home','Website, homepage')]},
 {id:'cocoon',c:'Cocoon Fine Rugs',s:'Luxury rugs',f:'Blogs',y:'2022',role:'Brand essayist. Five long-form posts for a hand-knotted rug house, all still online.',st:LIVE,link:CN,ll:'Visit the blog',v:[
  ln('cocoon-winter-gifts','Lasting Gifts of Love for this Festive Winter','handmade-rugs-lasting-gifts-of-love-for-this-festive-winter'),
  ln('cocoon-proud-indian-home','5 Rugs for the Proud Indian Home','5-rugs-for-the-proud-indian-home'),
@@ -288,7 +298,7 @@ var M=[
 ['fancode','FanCode','Sport · Howl','Social content and shoot scripts.'],
 ['sleeping-giant','Sleeping Giant','Sport · Howl','Long-form features for the magazine.'],
 ['chevron','Chevron','Oil & gas · 2019–20','Emailers, InMails, infographic and presentation scripts for Caltex, Havoline and Delo lubricants. Twenty technical blog posts repurposed for Caltex.'],
-['amazon-business','Amazon Business','Blogs','Blogs, written while at Lumina Datamatics.'],
+['amazon-business','Amazon Business','At Lumina Datamatics','Blogs.'],
 ['cultfit','cult.fit','Fitness · 2022–23','Corporate wellness emailers and a challenge landing page.'],
 ['zkteco','ZKTeco USA','Security devices · 2022','Sales one-pagers for security products.'],
 ['bayy','Bayy Perfumes','Perfumes','Website and product copy: the homepage and four product pages.'],
@@ -387,8 +397,8 @@ lbi.addEventListener('click',function(){lbi.classList.toggle('z')});
 lb.addEventListener('keydown',function(e){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 
 var cp=document.getElementById('cp');
+if(!navigator.clipboard)cp.hidden=true;
 cp.addEventListener('click',function(){
-  if(!navigator.clipboard)return;
   navigator.clipboard.writeText('calebpereira9123@gmail.com').then(function(){cp.textContent='Copied';setTimeout(function(){cp.textContent='Copy address'},1600)});
 });
 })();
