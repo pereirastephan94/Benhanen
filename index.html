@@ -131,8 +131,17 @@ header.top nav a:last-child{color:var(--acc)}
   .pin{grid-template-columns:4.5rem 16rem minmax(0,1fr);gap:.6rem;padding-top:.8rem}
   .info{grid-column:2;padding-right:1.5rem}
   .info .two{display:grid;gap:.7rem}
-  .strip{grid-column:3}
+  .pin>.strip,.cs{grid-column:3}
 }
+
+/* a case: the brief, the decision, the output */
+.cs{min-width:0;display:grid;gap:1.3rem}
+.case{display:grid;gap:1.1rem}
+.case div{border-top:1px solid var(--line);padding-top:.7rem}
+.case h3{margin:0 0 .45rem;font-weight:400;color:var(--acc)}
+.case h3 b{font-weight:400;color:var(--dim);margin-right:.9em}
+.case p{margin:0;font-size:1rem;line-height:1.45;max-width:30em;text-wrap:pretty}
+@media(min-width:900px){.case{grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;padding-right:var(--gr)}}
 
 /* link cards: posts that live on LinkedIn, no screenshot */
 .lc{width:min(17rem,74vw);min-height:13.5rem;background:var(--bg2);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:3px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.7rem;text-decoration:none;transition:background .2s}
@@ -150,6 +159,13 @@ header.top nav a:last-child{color:var(--acc)}
 .also .sc,.also .rl{grid-column:2}
 .also .rl{font-size:.92rem;line-height:1.45;color:var(--dim);max-width:38em}
 .also li:target .nm{color:var(--acc)}
+.more{all:unset;box-sizing:border-box;cursor:pointer;margin-top:1rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:.6em 1.1em;display:none}
+.more:hover{border-color:var(--ink)}
+.more:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:899px){
+  .also.clip li:nth-child(n+6){display:none}
+  .more:not([hidden]){display:inline-block}
+}
 @media(min-width:900px){
   .also li{grid-template-columns:4.5rem minmax(0,22rem) minmax(0,13rem) minmax(0,1fr);padding:.55rem 0 .7rem}
   .also .sc,.also .rl{grid-column:auto}
@@ -192,6 +208,7 @@ header.top nav a:last-child{color:var(--acc)}
 .contact .em:hover{color:var(--ink)}
 .contact .ft{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:2rem}
 .contact .ft a{color:var(--ink)}
+.contact .ft button[hidden]{display:none}
 .contact .ft button{all:unset;cursor:pointer;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:.45em .9em}
 .contact .ft button:hover{border-color:var(--ink)}
 .contact .ft button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -221,9 +238,26 @@ header.top nav a:last-child{color:var(--acc)}
 
 <section class="wrap" id="index" aria-label="Index of work">
   <ol class="idx" id="idx"></ol>
+  <noscript><p>The first ten entries, with their pictures and films, need JavaScript: BSE India, CBRE India, Greaves Electric Mobility, Contraband, Stealth-Masters, Cocoon Fine Rugs, VAMS Global, Nexdigm, Drama School Mumbai and Alice in Wonderland. Or write to calebpereira9123@gmail.com.</p></noscript>
   <h2 class="mono sub">Also written for</h2>
-  <ol class="also" id="also"></ol>
-  <noscript><p>Work for BSE, CBRE India, Greaves Electric Mobility, Contraband, Stealth-Masters, Cocoon Fine Rugs, VAMS Global, Nexdigm, Drama School Mumbai, IIFL Gold Loans, SWITCH Mobility, FanCode, Chevron and cult.fit. Turn on JavaScript to browse it, or write to calebpereira9123@gmail.com.</p></noscript>
+  <!-- Clients with nothing to show yet. Give one an image and it can move up into the W array in the script. -->
+  <ol class="also" id="also">
+    <li id="iifl"><span class="n">11</span><span class="nm">IIFL Gold Loans</span><span class="sc mono">Finance · Howl</span><span class="rl">Social strategy and a campaign for small and mid-sized business owners financing their next stage of growth.</span></li>
+    <li id="switch"><span class="n">12</span><span class="nm">SWITCH Mobility</span><span class="sc mono">Electric mobility · Howl</span><span class="rl">Marketing across the website, brand films and outdoor, alongside the Greaves work.</span></li>
+    <li id="fancode"><span class="n">13</span><span class="nm">FanCode</span><span class="sc mono">Sport · Howl</span><span class="rl">Social content and shoot scripts.</span></li>
+    <li id="chevron"><span class="n">14</span><span class="nm">Chevron</span><span class="sc mono">Oil &amp; gas · 2019–20</span><span class="rl">Emailers, InMails, infographic and presentation scripts for Caltex, Havoline and Delo lubricants. Twenty technical blog posts repurposed for Caltex.</span></li>
+    <li id="cultfit"><span class="n">15</span><span class="nm">cult.fit</span><span class="sc mono">Fitness · 2022–23</span><span class="rl">Corporate wellness emailers and a challenge landing page.</span></li>
+    <li id="sleeping-giant"><span class="n">16</span><span class="nm">Sleeping Giant</span><span class="sc mono">Sport · Howl</span><span class="rl">Long-form features for the magazine.</span></li>
+    <li id="amazon-business"><span class="n">17</span><span class="nm">Amazon Business</span><span class="sc mono">At Lumina Datamatics</span><span class="rl">Blogs.</span></li>
+    <li id="zkteco"><span class="n">18</span><span class="nm">ZKTeco USA</span><span class="sc mono">Security devices · 2022</span><span class="rl">Sales one-pagers for security products.</span></li>
+    <li id="bayy"><span class="n">19</span><span class="nm">Bayy Perfumes</span><span class="sc mono">Perfumes</span><span class="rl">Website and product copy: the homepage and four product pages.</span></li>
+    <li id="vitalprobe"><span class="n">20</span><span class="nm">VitalProbe</span><span class="sc mono">Medical devices · 2022</span><span class="rl">Homepage copy for a health wearable.</span></li>
+    <li id="avi"><span class="n">21</span><span class="nm">AVI Global Plast</span><span class="sc mono">Plastics</span><span class="rl">A whitepaper on plastics law, and SEO blogs.</span></li>
+    <li id="excel"><span class="n">22</span><span class="nm">Excel Security Systems</span><span class="sc mono">Security</span><span class="rl">Homepage copy.</span></li>
+    <li id="likhde"><span class="n">23</span><span class="nm">Likhde India</span><span class="sc mono">Website</span><span class="rl">Homepage copy.</span></li>
+    <li id="gosolo"><span class="n">24</span><span class="nm">Go Solo Stays</span><span class="sc mono">Blog</span><span class="rl">A blog essay, “Community is the Ultimate Currency”.</span></li>
+  </ol>
+  <button class="more mono" id="more" type="button" aria-expanded="false" aria-controls="also" hidden>Show all 14</button>
 </section>
 
 <section class="about wrap" id="about">
@@ -247,7 +281,7 @@ header.top nav a:last-child{color:var(--acc)}
   <h2 class="mono">Contact</h2>
   <a class="em" href="mailto:calebpereira9123@gmail.com">calebpereira9123@gmail.com</a>
   <div class="ft mono">
-    <button type="button" id="cp">Copy address</button>
+    <button type="button" id="cp" hidden>Copy address</button>
     <!-- LinkedIn and résumé links go here once we have them: <a href="https://www.linkedin.com/in/…">LinkedIn ↗</a> <a href="Caleb-Pereira-Resume.pdf">Résumé (PDF) ↓</a> -->
     <span>Caleb Pereira, brand strategist and copywriter, Mumbai</span>
     <a href="#index">Back to index</a>
@@ -269,18 +303,21 @@ function ln(id,cap,slug){return{src:'img/'+id+'-desktop-line.webp',r:SH,cap:cap,
 function a(id,w,h,cap,x){x=x||{};return{src:'img/'+id+'.webp',r:w/h,cap:x.cap||cap,q:x.q}}
 function q(label,line){return{cap:label,q:line}}
 function p(t,ser,id){return{t:t,ser:ser,cap:t+', '+ser,link:'https://lnkd.in/p/'+id}}
-/* Clients with work to show. id: anchor, c: client, s: sector, f: format, y: year, via: agency, role, st: status, v: visuals */
+/* Clients with work to show. id: anchor, c: client, s: sector, f: format, y: year, via: agency, role, st: status, v: visuals, kase: brief / decision / output for a strategy case */
 var W=[
 {id:'bse',c:'BSE India',s:'Finance',f:'Social & print',y:'2024',via:'Howl',role:'Ran social for BSE’s Investors Protection Fund, turning market-safety guidance into content retail investors read. Concept and copy for the Navarasa series for World Investor Week, press ads for chartered accountants, investor education posts and a Children’s Day money game.',st:RAN,v:[
  a('bse-navarasa-shanta',1081,1350,'Navarasa series, World Investor Week. Shanta: the thirsty crow, on staying calm'),a('bse-navarasa-raudra',1200,800,'Navarasa series, World Investor Week. Raudra: the fox and the grapes, on patience'),
  a('pdf-stakes',1200,1409,'Stakes and Ladders, a Children’s Day money game',q('Children’s Day money game','Stakes and Ladders')),
  a('bse-icai-dark',1200,2400,'',q('Press ad for chartered accountants','Your accountant balances your sheets. But who’s balancing your portfolio’s risk profile?')),a('bse-icai-routes',1200,2400,'',q('Press ad for chartered accountants','Account for every investment opportunity.')),a('bse-icai-puppet',1200,2400,'',q('Press ad for chartered accountants','Don’t let the wrong broker influence you.')),
  a('bse-four-reasons',1080,1350,'',q('Investor education post','4 Reasons You Should Start Investing Today')),a('bse-asset-allocation',1200,1200,'',q('Investor education post','Pyramid of health and wealth')),a('bse-rebalancing',1200,1200,'',q('Investor education post','A lot can change in a year. Is your portfolio keeping pace with your goals?'))]},
-{id:'greaves',c:'Greaves Electric Mobility',s:'Electric mobility',f:'Film',y:'',via:'Howl',role:'Marketing across the website, brand films and outdoor. Shown here: Kolli Hills, a film for Ampere by Greaves Electric Mobility.',st:RAN,v:[{vid:'kolli-hills',r:16/9,cap:'Kolli Hills, for Ampere by Greaves Electric Mobility'}]},
-{id:'cbre',c:'CBRE India',s:'Real estate',f:'LinkedIn',y:'2025–26',via:'Howl',role:'Led LinkedIn creative for CBRE India on its services expertise and market data. Ran a year of content strategy for its CEO, Anshuman Magazine: shaped the themes and ghostwrote the posts, 23 across four series. Each card opens the real post.',st:LI,n:23,v:[
+{id:'cbre',c:'CBRE India',s:'Real estate',f:'Strategy & LinkedIn',y:'2025–26',via:'Howl',role:'Content strategy and ghostwriting for the CEO, for a year. Also led LinkedIn creative for the company, on its services expertise and market data.',st:LI,n:23,kase:[
+ ['The brief','A year of LinkedIn content strategy for the CEO of CBRE India: what to post about, and the posts themselves.'],
+ ['What I decided','I set the themes for the year. The flagship: large-scale architecture, urban planning and how durable businesses use real estate to scale globally. The posts ran as four series, among them The Business of Endurance, Speaking for Spaces and The Metro Memo.'],
+ ['What shipped','23 ghostwritten posts across the four series. Six are here; each card opens the post on LinkedIn.']],v:[
  p('McDonald’s','The Business of Endurance','dXF3U9cj'),p('7-Eleven','The Business of Endurance','drVc9EEb'),p('Studio Ghibli','The Business of Endurance','ddpktv6E'),
  p('Bishan-Ang Mo Kio Park','Speaking for Spaces','dHVsMX28'),p('Krushi Bhawan','Speaking for Spaces','dDUEBeY4'),p('Bandra-Kurla Complex','The Metro Memo','d-c3MdFS')]},
-{id:'contraband',c:'Contraband',s:'Luxury',f:'Film',y:'',via:'Howl',role:'Social for Birla Cosmetics’ Contraband: abstract, art-led concepts built from each perfume’s notes, for a luxury audience. Shown here: two films, Bloodhound and Le Mariage.',st:RAN,v:[{vid:'bloodhound',r:4/5,cap:'Bloodhound'},{vid:'le-mariage',r:4/5,cap:'Le Mariage'}]},
+{id:'greaves',c:'Greaves Electric Mobility',s:'Electric mobility',f:'Film',y:'',via:'Howl',role:'Marketing across the website, brand films and outdoor. Shown here: Kolli Hills, a film for Ampere by Greaves Electric Mobility.',st:RAN,v:[{vid:'kolli-hills',r:16/9,cap:'Kolli Hills, for Ampere by Greaves Electric Mobility'}]},
+{id:'contraband',c:'Contraband',s:'Luxury',f:'Film',y:'',via:'Howl',role:'Social for Birla Cosmetics’ Contraband: abstract, art-led concepts built from each perfume’s notes, for a luxury audience. Shown here: two films, Bloodhound and Le Mariage.',st:RAN,v:[{vid:'bloodhound',r:4/5,cap:'Bloodhound',q:'But the dog did not bolt. He curtseyed to the air.'},{vid:'le-mariage',r:4/5,cap:'Le Mariage',q:'Vanilla had a bee problem.'}]},
 {id:'stealth',c:'Stealth-Masters',s:'Concealment furniture, US',f:'Website & ads',y:'',via:'Howl',role:'Full-funnel work for an American concealment-furniture brand selling into a polarized market: the entire website, ads for every stage of the funnel, and the seasonal campaigns.',st:RAN,link:'https://stealth-masters.com/',ll:'Visit the site',v:[
  a('stealth-superbowl',1200,675,'',q('Super Bowl ad','Offense wins games. Defense saves lives.')),a('stealth-christmas',961,1200,'',q('Christmas ad','We protect your young ’uns and your guns.')),a('stealth-valentines',1200,675,'',q('Valentine’s Day ad','All’s 25% off in love and war.')),a('stealth-womens-day',1200,675,'',q('Women’s Day ad','Your security is in your own hands.')),a('stealth-christmas-2',1200,627,'Christmas ad, wide format'),
  s('stealth-about','Website, about page'),s('stealth-home','Website, homepage')]},
@@ -294,23 +331,6 @@ var W=[
 {id:'nexdigm',c:'Nexdigm',s:'Business services',f:'Landing page',y:'2022',role:'Landing page copy for procurement outsourcing.',st:WAS,link:'https://www.nexdigm.com/business-process-services/procurement-operations/',ll:'Visit the page',v:[s('nexdigm-procurement','Procurement outsourcing landing page')]},
 {id:'dsm',c:'Drama School Mumbai',s:'Education',f:'Website & blog',y:'2022–23',role:'Homepage copy and blog essays.',st:WAS,link:'https://dramaschoolmumbai.in/',ll:'Visit the site',v:[s('dsm-home','Homepage')]},
 {id:'alice',c:'Alice in Wonderland',s:'Theatre',f:'Play',y:'2019',via:'Kalamanch, Delhi',vl:'For',role:'Playwright. A full-length adaptation for the school stage, scripted with the director.',st:RAN,v:[a('pdf-alice',910,1287,'A play for the school stage')]}
-];
-/* Clients with nothing to show yet: [anchor, client, sector and context, what I did]. Give one an image and it can move up into W. */
-var M=[
-['iifl','IIFL Gold Loans','Finance · Howl','Social strategy and a campaign for small and mid-sized business owners financing their next stage of growth.'],
-['switch','SWITCH Mobility','Electric mobility · Howl','Marketing across the website, brand films and outdoor, alongside the Greaves work.'],
-['fancode','FanCode','Sport · Howl','Social content and shoot scripts.'],
-['sleeping-giant','Sleeping Giant','Sport · Howl','Long-form features for the magazine.'],
-['chevron','Chevron','Oil & gas · 2019–20','Emailers, InMails, infographic and presentation scripts for Caltex, Havoline and Delo lubricants. Twenty technical blog posts repurposed for Caltex.'],
-['amazon-business','Amazon Business','At Lumina Datamatics','Blogs.'],
-['cultfit','cult.fit','Fitness · 2022–23','Corporate wellness emailers and a challenge landing page.'],
-['zkteco','ZKTeco USA','Security devices · 2022','Sales one-pagers for security products.'],
-['bayy','Bayy Perfumes','Perfumes','Website and product copy: the homepage and four product pages.'],
-['vitalprobe','VitalProbe','Medical devices · 2022','Homepage copy for a health wearable.'],
-['avi','AVI Global Plast','Plastics','A whitepaper on plastics law, and SEO blogs.'],
-['excel','Excel Security Systems','Security','Homepage copy.'],
-['likhde','Likhde India','Website','Homepage copy.'],
-['gosolo','Go Solo Stays','Blog','A blog essay, “Community is the Ultimate Currency”.']
 ];
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function pad(n){return('0'+n).slice(-2)}
@@ -326,14 +346,16 @@ function panel(w,i){
   if(w.via)h+='<div><dt class="mono">'+(w.vl||'Agency')+'</dt><dd>'+esc(w.via)+'</dd></div>';
   h+='<div><dt class="mono">Status</dt><dd><span class="st '+w.st[1]+'">'+w.st[0]+'</span></dd></div></div></dl>';
   if(w.link)h+='<a class="lk" href="'+w.link+'" target="_blank" rel="noopener">'+w.ll+' ↗</a>';
-  h+='<span class="mono">'+count(w)+'</span></div><div class="strip" tabindex="0" role="group" aria-label="'+esc(w.c)+' work">';
+  h+='<span class="mono">'+count(w)+'</span></div>';
+  if(w.kase){h+='<div class="cs"><div class="case">';w.kase.forEach(function(k,n){h+='<div><h3 class="mono"><b>'+(n+1)+'</b>'+k[0]+'</h3><p>'+esc(k[1])+'</p></div>'});h+='</div>'}
+  h+='<div class="strip" tabindex="0" role="group" aria-label="'+esc(w.c)+' work">';
   w.v.forEach(function(v,j){
     var cap=esc(v.cap+(v.q?': '+v.q:'')),fc=esc(v.cap)+(v.q?': <q>'+esc(v.q)+'</q>':'');
-    if(v.vid)h+='<figure class="vid" style="--r:'+v.r.toFixed(4)+'"><video controls playsinline preload="none" poster="media/'+v.vid+'.jpg" aria-label="'+cap+'"><source src="media/'+v.vid+'.mp4" type="video/mp4"></video><figcaption class="mono">'+cap+'</figcaption></figure>';
+    if(v.vid)h+='<figure class="vid" style="--r:'+v.r.toFixed(4)+'"><video controls playsinline preload="none" poster="media/'+v.vid+'.jpg" aria-label="'+cap+'"><source src="media/'+v.vid+'.mp4" type="video/mp4"></video><figcaption class="mono">'+fc+'</figcaption></figure>';
     else if(v.t)h+='<figure><a class="lc" href="'+v.link+'" target="_blank" rel="noopener"><span class="ser mono">'+esc(v.ser)+'</span><span class="ttl">'+esc(v.t)+'</span><span class="go mono">Read on LinkedIn ↗</span></a></figure>';
     else h+='<figure><button class="zm" type="button" data-w="'+i+'" data-j="'+j+'" aria-label="Enlarge: '+cap+'"><img loading="lazy" src="'+v.src+'" style="--r:'+v.r.toFixed(3)+'" alt="'+esc(w.c)+': '+cap+'"></button><figcaption class="mono">'+fc+(v.link?' · <a href="'+v.link+'" target="_blank" rel="noopener">'+v.ll+' ↗</a>':'')+'</figcaption></figure>';
   });
-  return h+'</div></div>';
+  return h+'</div>'+(w.kase?'</div>':'')+'</div>';
 }
 var idx=document.getElementById('idx'),pv=document.getElementById('pv'),open={},fine=matchMedia('(hover:hover) and (pointer:fine)').matches&&matchMedia('(min-width:900px)').matches;
 W.forEach(function(w,i){
@@ -358,17 +380,22 @@ W.forEach(function(w,i){
   }
   idx.appendChild(li);
 });
-var also=document.getElementById('also');
-M.forEach(function(m,i){
-  var li=document.createElement('li');li.id=m[0];
-  li.innerHTML='<span class="n">'+pad(W.length+i+1)+'</span><span class="nm">'+esc(m[1])+'</span><span class="sc mono">'+esc(m[2])+'</span><span class="rl">'+esc(m[3])+'</span>';
-  also.appendChild(li);
-});
-/* open the first row, or the one the address points at */
-function go(){var id=location.hash.slice(1);if(open[id]){open[id]();document.getElementById(id).scrollIntoView()}}
-if(open[location.hash.slice(1)])go();else open[W[0].id]();
+/* the text list is in the HTML; number it on from the rows above, and on phones fold it to the first five */
+var also=document.getElementById('also'),more=document.getElementById('more'),all=also.children.length;
+[].forEach.call(also.children,function(li,i){li.firstChild.textContent=pad(W.length+i+1)});
+function fold(on){also.classList.toggle('clip',on);more.setAttribute('aria-expanded',!on);more.textContent=on?'Show all '+all:'Show fewer'}
+more.hidden=false;fold(true);
+more.addEventListener('click',function(){fold(!also.classList.contains('clip'))});
+/* open the first row, or whatever the address points at */
+function reveal(id){var el=document.getElementById(id);
+  if(open[id])open[id]();
+  else if(el&&el.parentNode===also)fold(false);
+  return el}
+function go(){var el=reveal(location.hash.slice(1));if(el&&(el.parentNode===also||el.parentNode===idx))el.scrollIntoView()}
+if(!open[location.hash.slice(1)])open[W[0].id]();
+go();
 addEventListener('hashchange',go);
-document.querySelectorAll('.brands a').forEach(function(l){l.addEventListener('click',function(){var id=l.hash.slice(1);if(open[id])open[id]()})});
+document.querySelectorAll('.brands a').forEach(function(l){l.addEventListener('click',function(){reveal(l.hash.slice(1))})});
 
 function show(w,btn){
   if(btn.getAttribute('aria-expanded')==='true')return;
@@ -398,11 +425,19 @@ document.getElementById('lbx').addEventListener('click',function(){lb.close()});
 document.getElementById('lbp').addEventListener('click',function(){step(-1)});
 document.getElementById('lbx2').addEventListener('click',function(){step(1)});
 lbi.addEventListener('click',function(e){e.stopPropagation();lbi.classList.toggle('z')});
-lb.querySelector('.sc').addEventListener('click',function(){lb.close()});
+var sc=lb.querySelector('.sc'),tx=null,ty;
+sc.addEventListener('click',function(){lb.close()});
+/* swipe left or right for the next or previous image, unless zoomed in and panning */
+sc.addEventListener('touchstart',function(e){if(e.touches.length===1){tx=e.touches[0].clientX;ty=e.touches[0].clientY}else tx=null},{passive:true});
+sc.addEventListener('touchend',function(e){
+  if(tx===null||lbi.classList.contains('z')||(window.visualViewport&&visualViewport.scale>1.05)){tx=null;return}
+  var c=e.changedTouches[0],dx=c.clientX-tx,dy=c.clientY-ty;tx=null;
+  if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1);
+},{passive:true});
 lb.addEventListener('keydown',function(e){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 
 var cp=document.getElementById('cp');
-if(!navigator.clipboard)cp.hidden=true;
+cp.hidden=!navigator.clipboard;
 cp.addEventListener('click',function(){
   navigator.clipboard.writeText('calebpereira9123@gmail.com').then(function(){cp.textContent='Copied';setTimeout(function(){cp.textContent='Copy address'},1600)});
 });
