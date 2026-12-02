@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Caleb Pereira, copywriter. Websites, campaigns, films and executive LinkedIn, indexed by client.">
+<meta property="og:title" content="Caleb Pereira, Copywriter">
+<meta property="og:image" content="media/kolli-hills.jpg">
+<title>Caleb Pereira Index</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0a;--bg2:#141412;--bg3:#1d1d1a;--line:#2b2a26;--ink:#efebe2;--dim:#8f8b80;--faint:#5d5a52;
+  --acc:#ff4f1f;--acc-ink:#0b0b0a;
+  --serif:'Instrument Serif',Georgia,serif;--mono:'DM Mono',ui-monospace,Menlo,monospace;--sans:'Instrument Sans',system-ui,sans-serif;
+  --gl:max(16px,env(safe-area-inset-left,0px));--gr:max(16px,env(safe-area-inset-right,0px));
+  --h:420px;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.wrap{padding-left:var(--gl);padding-right:var(--gr);max-width:1500px;margin:0 auto}
+@media(min-width:900px){:root{--gl:max(40px,env(safe-area-inset-left,0px));--gr:max(40px,env(safe-area-inset-right,0px))}}
+
+header.top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-top:1.1rem;padding-bottom:1.1rem;flex-wrap:wrap}
+header.top nav{display:flex;gap:1.4rem}
+header.top a{text-decoration:none}
+header.top a:hover{color:var(--ink)}
+.brand{color:var(--ink)}
+.brand i{display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--acc);margin-right:.6em;font-style:normal}
+
+.intro{padding-top:clamp(2rem,7vw,5.5rem);padding-bottom:clamp(1.5rem,4vw,3rem);display:grid;gap:1.2rem}
+.intro h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,5.2vw,4.4rem);line-height:1.02;letter-spacing:-.015em;margin:0;max-width:17em;text-wrap:balance}
+.intro h1 em{color:var(--acc)}
+.intro p{margin:0;display:flex;gap:1.5rem;flex-wrap:wrap}
+
+/* index */
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.idx>li{border-bottom:1px solid var(--line)}
+.row{all:unset;box-sizing:border-box;display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto;align-items:center;column-gap:.6rem;width:100%;cursor:pointer;padding:.7rem 0 .8rem;position:relative}
+.row:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.row .n{font-family:var(--mono);font-size:.72rem;color:var(--faint);align-self:start;padding-top:.75em}
+.row .nm{font-family:var(--serif);font-size:clamp(2.2rem,7.6vw,7.25rem);line-height:.96;letter-spacing:-.022em;transition:color .2s,transform .35s cubic-bezier(.2,.7,.2,1);overflow-wrap:anywhere}
+.row .mt{display:flex;align-items:center;gap:.8rem;text-align:right}
+.row .mt .tx{display:none}
+.row .film{color:var(--acc)}
+.th{width:58px;height:58px;border-radius:3px;overflow:hidden;background:var(--bg3);flex:none;display:block;position:relative}
+.th img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.th .dm{--s:2.6px;width:100%;height:100%;aspect-ratio:auto;border:0}
+.row .pm{width:14px;height:14px;position:relative;flex:none}
+.row .pm:before,.row .pm:after{content:"";position:absolute;left:0;top:6px;width:14px;height:1.5px;background:var(--dim);transition:transform .3s}
+.row .pm:after{transform:rotate(90deg)}
+.row[aria-expanded=true] .pm:after{transform:rotate(0)}
+.row[aria-expanded=true] .nm{color:var(--acc)}
+.row[aria-expanded=true] .pm:before,.row[aria-expanded=true] .pm:after{background:var(--acc)}
+@media(min-width:900px){
+  .row{grid-template-columns:4.5rem minmax(0,1fr) auto;padding:.35rem 0 .7rem}
+  .row .n{padding-top:1.5em}
+  .row .mt .tx{display:block;line-height:1.7}
+  .th{display:none}
+}
+@media(hover:hover){
+  .idx:has(.row:hover) .row:not(:hover):not([aria-expanded=true]) .nm{color:var(--faint)}
+  .row:hover .nm{transform:translateX(.12em)}
+}
+
+.pan{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
+.pan>div{overflow:hidden;min-height:0;visibility:hidden}
+.pan.on{grid-template-rows:1fr}
+.pan.on>div{visibility:visible}
+.pin{display:grid;gap:1.2rem;padding:.4rem 0 1.8rem}
+.info{display:grid;gap:.9rem;align-content:start}
+.info dl{margin:0;display:grid;gap:.7rem}
+.info dt{margin-bottom:.15rem}
+.info dd{margin:0;font-size:.95rem;max-width:30em}
+.st{display:inline-flex;align-items:center;gap:.5em;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);padding:.3em .7em;border-radius:99px;color:var(--ink)}
+.st:before{content:"";width:.5em;height:.5em;border-radius:50%;background:var(--dim)}
+.st.live:before{background:var(--acc)}
+.lk{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:.15em;justify-self:start}
+.lk:hover{color:var(--ink)}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:.9rem;margin-right:calc(-1*var(--gr));padding-right:var(--gr);scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior-x:contain}
+.strip figure{margin:0;flex:none;scroll-snap-align:start;display:grid;gap:.5rem;align-content:start}
+.strip img,.strip .dm{height:var(--h);width:auto;display:block;background:var(--bg3);border-radius:3px;max-width:none}
+.strip figcaption{max-width:26em;line-height:1.5}
+.strip figcaption a{color:var(--ink);text-underline-offset:.25em;text-decoration-color:var(--acc)}
+.strip a.card{display:block;text-decoration:none}
+.vid{width:min(calc(var(--h)*16/9),calc(100vw - var(--gl) - var(--gr)))}
+.vid video{width:100%;aspect-ratio:16/9;display:block;background:#000;border-radius:3px;border:1px solid var(--line)}
+.hint{display:none}
+@media(max-width:899px){:root{--h:270px}}
+@media(min-width:900px){
+  .pin{grid-template-columns:4.5rem 16rem minmax(0,1fr);gap:.6rem;padding-top:.8rem}
+  .info{grid-column:2;padding-right:1.5rem}
+  .strip{grid-column:3}
+}
+
+/* dummy visuals: all in em so they scale with --s */
+.dm{--s:calc(var(--h)/38);font-size:var(--s);aspect-ratio:4/3;background:var(--bg2);border:1px solid var(--line);border-radius:3px;position:relative;overflow:hidden;display:flex;flex-direction:column;color:var(--ink);font-family:var(--sans);text-align:left}
+.dm *{box-sizing:border-box}
+.dm .bar{height:3.4em;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.7em;padding:0 1.2em;flex:none}
+.dm .bar i{width:.9em;height:.9em;border-radius:50%;background:var(--line)}
+.dm .bar b{flex:1;height:1.5em;border-radius:1em;background:var(--bg3);margin-left:1em}
+.dm .bd{flex:1;padding:2.4em 2.6em;display:flex;flex-direction:column;gap:1.1em;min-height:0}
+.dm .nav{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:1.25em;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.dm .nav u{display:flex;gap:.8em;text-decoration:none}
+.dm .nav u:before,.dm .nav u:after,.dm .l{content:"";display:block;height:.75em;border-radius:1em;background:var(--line)}
+.dm .nav u:before,.dm .nav u:after{width:3.4em;height:.5em}
+.dm .big{font-family:var(--serif);font-size:5.2em;line-height:.95;letter-spacing:-.02em;margin-top:auto}
+.dm .l{width:100%}.dm .l.s{width:62%}.dm .l.a{width:9em;height:2.4em;background:var(--acc);margin-top:.6em}
+.dm .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1em;margin-top:.6em}
+.dm .cols i{height:5em;background:var(--bg3);border-radius:.4em}
+.dm .who{display:flex;gap:1em;align-items:center}
+.dm .who i{width:4.2em;height:4.2em;border-radius:50%;background:linear-gradient(140deg,var(--acc),#7a1d05);flex:none}
+.dm .who b{font-weight:500;font-size:1.5em;display:block;line-height:1.2}
+.dm .who span{font-size:1.15em;color:var(--dim)}
+.dm .ttl{font-family:var(--serif);font-size:3.4em;line-height:1}
+.dm .ser{font-family:var(--mono);font-size:1.15em;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.dm .rx{display:flex;gap:2em;border-top:1px solid var(--line);padding-top:1em;margin-top:auto}
+.dm .rx i{width:5em;height:.7em;border-radius:1em;background:var(--line)}
+.dm .sub{border-bottom:1px solid var(--line);padding-bottom:1em;font-size:1.3em;color:var(--dim)}
+.dm .sub b{color:var(--ink);font-weight:500}
+.dm .tag{position:absolute;right:1em;bottom:.9em;font-family:var(--mono);font-size:max(1em,8.5px);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);background:var(--bg);border:1px solid var(--line);padding:.25em .6em;border-radius:99px}
+.th .dm .tag,.th .dm .bar,.th .dm .l,.th .dm .cols,.th .dm .nav,.th .dm .who,.th .dm .rx,.th .dm .sub,.th .dm .ser{display:none}
+.th .dm .bd{padding:2em;justify-content:flex-end;border-top:3px solid var(--acc)}
+.th .dm .big,.th .dm .ttl{font-size:4.6em;margin:0}
+
+/* hover preview */
+#pv{position:fixed;left:0;top:0;z-index:20;pointer-events:none;width:340px;opacity:0;transform:translate(-999px,-999px);transition:opacity .18s;box-shadow:0 30px 80px -10px #000c;border-radius:4px;overflow:hidden;background:var(--bg2)}
+#pv.on{opacity:1}
+#pv img{display:block;width:100%;max-height:430px;object-fit:cover;object-position:top}
+#pv .dm{--s:6.7px;border:0}
+#pv .cap{display:flex;justify-content:space-between;gap:1rem;padding:.5rem .7rem;background:var(--acc);color:var(--acc-ink);font-size:.66rem}
+
+/* about */
+.about{padding-top:clamp(4rem,10vw,8rem);padding-bottom:clamp(3rem,7vw,6rem);display:grid;gap:2rem}
+.about h2,.contact h2{margin:0 0 1rem;font-weight:400}
+.about .tx p{font-family:var(--serif);font-size:clamp(1.6rem,3.3vw,2.9rem);line-height:1.12;letter-spacing:-.01em;margin:0;max-width:22em;text-wrap:pretty}
+.port{width:min(100%,260px);aspect-ratio:4/5;background:var(--bg2);border:1px solid var(--line);border-radius:3px;position:relative;overflow:hidden}
+.port svg{position:absolute;inset:0;width:100%;height:100%}
+.port span{position:absolute;right:.5rem;bottom:.5rem;font-size:.6rem;background:var(--bg);border:1px solid var(--line);padding:.15em .6em;border-radius:99px}
+@media(min-width:900px){.about{grid-template-columns:4.5rem 16rem minmax(0,1fr);gap:.6rem}.about .ph{grid-column:2}.about .tx{grid-column:3}}
+.contact{border-top:1px solid var(--line);padding-top:2rem;padding-bottom:3rem}
+.contact .em{font-family:var(--serif);font-size:clamp(2.2rem,7.6vw,7.25rem);line-height:1;letter-spacing:-.022em;color:var(--acc);user-select:all;overflow-wrap:anywhere;display:block}
+.contact .ft{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2.2rem}
+.contact .ft a{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top wrap mono">
+  <span class="brand"><i></i>Caleb Pereira</span>
+  <nav><a href="#index">Index</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+<section class="intro wrap">
+  <h1>Copywriter. Websites, campaigns, films and executive LinkedIn, <em>indexed by client.</em></h1>
+  <p class="mono"><span>Working since 2019</span><span id="count"></span><span>Select a row to open it</span></p>
+</section>
+
+<section class="wrap" id="index" aria-label="Index of work">
+  <ol class="idx" id="idx"></ol>
+</section>
+
+<section class="about wrap" id="about">
+  <div class="ph">
+    <h2 class="mono">About</h2>
+    <div class="port" role="img" aria-label="Portrait placeholder for Caleb Pereira">
+      <svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <circle cx="150" cy="52" r="26" fill="var(--acc)"/>
+        <circle cx="100" cy="104" r="40" fill="var(--bg3)" stroke="var(--line)"/>
+        <path d="M18 250c0-58 34-92 82-92s82 34 82 92z" fill="var(--bg3)" stroke="var(--line)"/>
+        <text x="14" y="26" font-family="DM Mono,monospace" font-size="9" letter-spacing="1" fill="var(--dim)">C. PEREIRA</text>
+      </svg>
+      <span class="mono">Sample image</span>
+    </div>
+  </div>
+  <div class="tx">
+    <p>Caleb Pereira is a copywriter who has written websites, brand blogs, campaigns and executive LinkedIn for clients from the Bombay Stock Exchange to a hand-knotted rug house. He has also written a full-length stage play. Off the clock he writes about novels and tennis.</p>
+  </div>
+</section>
+
+<section class="contact wrap" id="contact">
+  <h2 class="mono">Contact</h2>
+  <span class="em">caleb@example.com</span>
+  <div class="ft mono"><a href="#">LinkedIn</a><span>Caleb Pereira, copywriter, since 2019</span><a href="#index">Back to index</a></div>
+</section>
+</main>
+<div id="pv" aria-hidden="true"></div>
+
+<script>
+(function(){
+var CN='https://www.cocoonfinerugs.com/blogs/';
+var SH=1.6,LIVE=['Live','live'],MINE=['His work','live'],WAS=['Client site, since redesigned',''],SMP=['Sample visuals shown',''];
+function s(id,cap,link){return{src:'img/'+id+'-desktop-top.webp',r:SH,cap:cap,link:link}}
+function ln(id,cap,slug){return{src:'img/'+id+'-desktop-line.webp',r:SH,cap:cap,link:CN+slug,ll:'Read the post'}}
+function a(id,w,h,cap){return{src:'img/'+id+'.webp',r:w/h,cap:cap}}
+function d(kind,cap,x){return{dm:kind,cap:cap,x:x||{}}}
+var W=[
+{c:'BSE India',f:'Social & print',y:'2024',role:'Concept and copy for the Investors Protection Fund: the Navarasa series for World Investor Week, press ads for chartered accountants, investor education posts and a Children’s Day money game.',st:MINE,v:[
+ a('bse-navarasa-shanta',1081,1350,'Navarasa series, World Investor Week'),a('bse-navarasa-raudra',1200,800,'Navarasa series, World Investor Week'),
+ a('pdf-stakes',1200,1409,'Stakes and Ladders, a Children’s Day money game'),
+ a('bse-icai-dark',1200,2400,'Press ad for chartered accountants'),a('bse-icai-routes',1200,2400,'Press ad for chartered accountants'),a('bse-icai-puppet',1200,2400,'Press ad for chartered accountants'),
+ a('bse-four-reasons',1080,1350,'Investor education post'),a('bse-asset-allocation',1200,1200,'Investor education post'),a('bse-rebalancing',1200,1200,'Investor education post')]},
+{c:'Ampere',f:'Film',y:'',role:'Film for Ampere by Greaves Electric Mobility.',st:MINE,v:[{vid:'kolli-hills',cap:'Kolli Hills, for Ampere by Greaves Electric Mobility'}]},
+{c:'Contraband',f:'Film',y:'',role:'Two films for Contraband by Ananya Birla.',st:MINE,v:[{vid:'bloodhound',cap:'Bloodhound'},{vid:'le-mariage',cap:'Le Mariage'}]},
+{c:'Cocoon Fine Rugs',f:'Blogs',y:'2022',role:'Brand essayist. Five long-form posts for a hand-knotted rug house, all still online.',st:LIVE,link:CN,ll:'Visit the blog',v:[
+ ln('cocoon-winter-gifts','Lasting Gifts of Love for this Festive Winter','handmade-rugs-lasting-gifts-of-love-for-this-festive-winter'),
+ ln('cocoon-proud-indian-home','5 Rugs for the Proud Indian Home','5-rugs-for-the-proud-indian-home'),
+ ln('cocoon-black-white','The New Black & White Rug Collection','showcasing-cocoons-new-black-white-rug-collection'),
+ ln('cocoon-rug-layouts','7 Popular Rug Layouts','unlock-the-secrets-of-rug-decor-find-7-popular-layouts'),
+ ln('cocoon-bangalore','Rug Design in the Urban Context of Bangalore','integrating-rug-design-in-the-urban-context-of-bangalore')]},
+{c:'Stealth-Masters',f:'Website & ads',y:'',role:'Wrote the entire website, plus concept and copy for the seasonal ads.',st:MINE,link:'https://stealth-masters.com/',ll:'Visit the site',v:[
+ s('stealth-home','Website, homepage'),s('stealth-about','Website, about page'),
+ a('stealth-christmas',961,1200,'Seasonal ad, Christmas'),a('stealth-superbowl',1200,675,'Seasonal ad, Super Bowl'),a('stealth-valentines',1200,675,'Seasonal ad, Valentine’s Day'),a('stealth-womens-day',1200,675,'Seasonal ad, Women’s Day'),a('stealth-christmas-2',1200,627,'Seasonal ad, Christmas')]},
+{c:'CBRE India',f:'LinkedIn',y:'2025–26',role:'Ghostwriter for Anshuman Magazine, CEO. 23 posts across four series. Each card opens the real post.',st:SMP,link:'https://lnkd.in/p/dXF3U9cj',ll:'Open a post',v:[
+ ['McDonald’s','The Business of Endurance','dXF3U9cj'],['7-Eleven','The Business of Endurance','drVc9EEb'],['Studio Ghibli','The Business of Endurance','ddpktv6E'],
+ ['Bishan-Ang Mo Kio Park','Speaking for Spaces','dHVsMX28'],['Krushi Bhawan','Speaking for Spaces','dDUEBeY4'],['Bandra-Kurla Complex','The Metro Memo','d-c3MdFS']
+ ].map(function(p){var o=d('li',p[0]+', '+p[1],{t:p[0],ser:p[1]});o.link='https://lnkd.in/p/'+p[2];o.ll='Read on LinkedIn';return o})},
+{c:'VAMS Global',f:'Websites',y:'2022–23',role:'Website copywriter: homepage and product pages.',st:WAS,link:'https://vamsglobal.com/',ll:'Visit the site',v:[s('vams-home','Homepage'),s('vams-visitor','Visitor management, enterprise'),s('vams-parcel','Parcel management, enterprise')]},
+{c:'Drama School Mumbai',f:'Websites',y:'2022–23',role:'Homepage copy and blog essays.',st:WAS,link:'https://dramaschoolmumbai.in/',ll:'Visit the site',v:[s('dsm-home','Homepage')]},
+{c:'Nexdigm',f:'Websites',y:'2022',role:'Landing page copy for procurement outsourcing.',st:WAS,link:'https://www.nexdigm.com/business-process-services/procurement-operations/',ll:'Visit the page',v:[s('nexdigm-procurement','Procurement outsourcing landing page')]},
+{c:'Chevron',f:'Email',y:'2019–20',role:'Emailers, InMails, infographic and presentation scripts for Caltex, Havoline and Delo lubricants.',st:WAS,link:'https://www.chevronlubricants.com/',ll:'Visit the site',v:[s('chevron-home','Chevron Lubricants, client site')]},
+{c:'ZKTeco USA',f:'Print',y:'2022',role:'Sales one-pagers for security products.',st:WAS,link:'https://www.zktecousa.com/',ll:'Visit the site',v:[s('zkteco-home','ZKTeco USA, client site')]},
+{c:'Alice in Wonderland',f:'Play',y:'2019',role:'Playwright. A full-length adaptation for the school stage.',st:MINE,v:[a('pdf-alice',910,1287,'A play for the school stage')]},
+{c:'Bayy Perfumes',f:'Websites',y:'',role:'Website and product copy: homepage and four product pages.',st:SMP,v:[d('web','Homepage'),d('web','Product page',{t:'Eau de parfum'})]},
+{c:'cult.fit',f:'Email',y:'2022–23',role:'Corporate wellness emailers and a challenge landing page.',st:SMP,v:[d('mail','Corporate wellness emailer'),d('web','Challenge landing page')]},
+{c:'VitalProbe',f:'Websites',y:'2022',role:'Homepage copy for a health wearable.',st:SMP,v:[d('web','Homepage')]},
+{c:'Likhde India',f:'Websites',y:'',role:'Homepage copy.',st:SMP,v:[d('web','Homepage')]},
+{c:'Excel Security Systems',f:'Websites',y:'',role:'Homepage copy.',st:SMP,v:[d('web','Homepage')]},
+{c:'AVI Global Plast',f:'Blogs',y:'',role:'Whitepaper on plastics law, and SEO blogs.',st:SMP,v:[d('doc','Whitepaper on plastics law',{t:'Whitepaper'}),d('doc','SEO blog',{t:'Blog'})]},
+{c:'Go Solo Stays',f:'Blogs',y:'',role:'Blog essay.',st:SMP,v:[d('doc','Community is the Ultimate Currency',{t:'Blog essay'})]}
+];
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function dummy(kind,client,x){
+  var b,tag='<span class="tag">Sample image</span>',L='<i class="l"></i><i class="l s"></i>';x=x||{};
+  if(kind==='li')b='<div class="bd"><div class="who"><i></i><span><b>Anshuman Magazine</b><span>CEO, CBRE India</span></span></div><div class="ser">'+esc(x.ser)+'</div><div class="ttl">'+esc(x.t)+'</div>'+L+L+'<div class="rx"><i></i><i></i><i></i></div></div>';
+  else if(kind==='mail')b='<div class="bd"><div class="sub">From <b>'+esc(client)+'</b></div><div class="sub">Subject <b>Corporate wellness</b></div><div class="big">'+esc(client)+'</div>'+L+'<i class="l a"></i></div>';
+  else if(kind==='doc')b='<div class="bd"><div class="ser">'+esc(x.t||'Blog')+'</div><div class="big" style="margin-top:0">'+esc(client)+'</div>'+L+L+'<i class="l"></i><i class="l s"></i></div>';
+  else b='<div class="bar"><i></i><i></i><i></i><b></b></div><div class="bd"><div class="nav"><span>'+esc(x.t||client)+'</span><u></u></div><div class="big">'+esc(client)+'</div>'+L+'<i class="l a"></i><div class="cols"><i></i><i></i><i></i></div></div>';
+  return '<div class="dm" role="img" aria-label="Sample image standing in for '+esc(client)+' work">'+b+tag+'</div>';
+}
+function lead(w){var v=w.v[0];
+  if(v.vid)return '<img loading="lazy" src="media/'+v.vid+'.jpg" alt="">';
+  if(v.dm)return dummy(v.dm,w.c,v.x);
+  return '<img loading="lazy" src="'+v.src+'" alt="">';}
+function panel(w){
+  var h='<div class="pin"><div class="info"><dl><div><dt class="mono">Role</dt><dd>'+esc(w.role)+'</dd></div><div><dt class="mono">Status</dt><dd><span class="st '+w.st[1]+'">'+w.st[0]+'</span></dd></div></dl>';
+  if(w.link)h+='<a class="lk" href="'+w.link+'" target="_blank" rel="noopener">'+w.ll+' ↗</a>';
+  h+='<span class="mono">'+(w.v[0].vid?(w.v.length>1?w.v.length+' films':'1 film'):w.v.length+(w.v.length>1?' images, scroll sideways':' image'))+'</span></div><div class="strip" tabindex="0" role="group" aria-label="'+esc(w.c)+' work">';
+  w.v.forEach(function(v){
+    var cap=esc(v.cap),m;
+    if(v.vid)m='<figure class="vid"><video controls playsinline preload="none" poster="media/'+v.vid+'.jpg" aria-label="'+cap+'"><source src="media/'+v.vid+'.mp4" type="video/mp4"></video>';
+    else{
+      m=v.dm?dummy(v.dm,w.c,v.x):'<img loading="lazy" src="'+v.src+'" style="aspect-ratio:'+v.r.toFixed(3)+'" alt="'+esc(w.c)+': '+cap+'">';
+      if(v.link&&v.dm)m='<a class="card" href="'+v.link+'" target="_blank" rel="noopener">'+m+'</a>';
+      m='<figure>'+m;
+    }
+    h+=m+'<figcaption class="mono">'+cap+(v.link?' · <a href="'+v.link+'" target="_blank" rel="noopener">'+v.ll+' ↗</a>':'')+'</figcaption></figure>';
+  });
+  return h+'</div></div>';
+}
+var idx=document.getElementById('idx'),pv=document.getElementById('pv'),fine=matchMedia('(hover:hover) and (pointer:fine)').matches&&matchMedia('(min-width:900px)').matches;
+document.getElementById('count').textContent=W.length+' clients';
+W.forEach(function(w,i){
+  var li=document.createElement('li'),n=('0'+(i+1)).slice(-2),film=w.f==='Film';
+  li.innerHTML='<button class="row" type="button" aria-expanded="false" aria-controls="p'+i+'" id="r'+i+'"><span class="n">'+n+'</span><span class="nm">'+esc(w.c)+'</span><span class="mt"><span class="tx mono"><span'+(film?' class="film"':'')+'>'+(film?'▶ ':'')+esc(w.f)+'</span><br>'+(w.y||'—')+'</span><span class="th" aria-hidden="true">'+lead(w)+'</span><span class="pm" aria-hidden="true"></span></span></button><div class="pan" id="p'+i+'" role="region" aria-labelledby="r'+i+'"><div></div></div>';
+  var btn=li.firstChild,pan=li.lastChild,built=false;
+  function toggle(open){
+    if(open&&!built){pan.firstChild.innerHTML=panel(w);built=true}
+    btn.setAttribute('aria-expanded',open);pan.classList.toggle('on',open);
+    if(!open)pan.querySelectorAll('video').forEach(function(v){v.pause()});
+    hide();
+  }
+  btn.addEventListener('click',function(){toggle(btn.getAttribute('aria-expanded')!=='true')});
+  if(fine){
+    btn.addEventListener('mouseenter',function(e){show(w,btn);place(e.clientX,e.clientY)});
+    btn.addEventListener('mousemove',function(e){place(e.clientX,e.clientY)});
+    btn.addEventListener('mouseleave',hide);
+    btn.addEventListener('focus',function(){if(!btn.matches(':focus-visible'))return;show(w,btn);var r=btn.getBoundingClientRect();place(r.right-420,r.top)});
+    btn.addEventListener('blur',hide);
+  }
+  idx.appendChild(li);
+  if(i<2)toggle(true);
+});
+function show(w,btn){
+  if(btn.getAttribute('aria-expanded')==='true')return;
+  pv.innerHTML=lead(w).replace('loading="lazy" ','')+'<div class="cap mono" style="color:var(--acc-ink)"><span>'+esc(w.v[0].cap)+'</span><span>'+w.v.length+'</span></div>';
+  pv.classList.add('on');
+}
+function place(x,y){
+  var pw=340,ph=pv.offsetHeight||300,X=x+28,Y=y-ph/2;
+  if(X+pw>innerWidth-12)X=x-pw-28;
+  Y=Math.max(12,Math.min(Y,innerHeight-ph-12));
+  pv.style.transform='translate('+Math.round(X)+'px,'+Math.round(Y)+'px)';
+}
+function hide(){pv.classList.remove('on')}
+})();
+</script>
+</body>
+</html>
