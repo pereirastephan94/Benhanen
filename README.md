@@ -20,7 +20,6 @@ Nothing on the page is a placeholder any more, but these are missing. Each has a
 - **Portrait.** The About section is text only. Add `img/portrait.webp` above the facts list.
 - **Images for the "Also written for" clients** (IIFL Gold Loans, SWITCH Mobility, FanCode, Sleeping Giant, Chevron, Amazon Business, cult.fit, ZKTeco USA, Bayy Perfumes, VitalProbe, AVI Global Plast, Excel Security Systems, Likhde India, Go Solo Stays).
 - **Missing years** for Greaves Electric Mobility, Contraband and Stealth-Masters.
-- **The CEO's name** on the CBRE India case. The site says "the CEO of CBRE India" until Caleb confirms he may name him.
 - **Outcomes.** No results are stated anywhere. The CBRE case has room for one line under "What shipped".
 
 ## If the address changes
